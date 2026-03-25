@@ -1,0 +1,76 @@
+<div class="min-h-screen bg-background text-on-surface p-6">
+  
+  <!-- Header Info / Loading Failure Error Graceful view -->
+  <div *ngIf="!initialProfile; else loadedContent" class="text-center mt-20">
+    <h2 class="text-error text-xl">Ativo não encontrado ou API fora do ar.</h2>
+    <p class="text-on-surface-variant text-sm py-4">Símbolo digitado: <strong class="uppercase text-primary">{{ symbol }}</strong></p>
+  </div>
+
+  <ng-template #loadedContent>
+    <!-- Header Hero Card -->
+    <div class="bg-surface-container border border-outline-variant p-6 rounded-xl flex justify-between items-center mb-6">
+      <div class="flex items-center gap-4">
+        <!-- Brand/Initials Fake Avatar -->
+        <div class="h-14 w-14 bg-surface-variant flex items-center justify-center font-bold text-primary rounded-full border border-primary/20 text-xl font-mono uppercase shadow-[0_0_8px_rgba(167,139,250,0.1)]">
+           {{ symbol | slice:0:2 }}
+        </div>
+        <div>
+           <h1 class="text-3xl font-bold font-geist tracking-tight uppercase">{{ symbol }}</h1>
+           <p class="text-on-surface-variant text-sm">Empresa {{ initialProfile?.profile?.companyName || 'Carregando Empresa...' }}</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <h2 class="text-4xl font-mono font-bold mb-1">{{ (initialProfile?.quote?.price || 0) | currency:'USD' }}</h2>
+        <app-price-badge [valueIn]="initialProfile?.quote?.change || 0"></app-price-badge>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="border-b border-outline-variant mb-6">
+      <nav class="-mb-px flex space-x-8">
+        <button [ngClass]="activeTab === 'overview' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant'"
+                class="whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors"
+                (click)="switchTab('overview')">
+          Visão Geral & Gráfico
+        </button>
+        <button [ngClass]="activeTab === 'fundamentals' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant'"
+                class="whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors"
+                (click)="switchTab('fundamentals')">
+          Fundamentos Financeiros
+        </button>
+        <button [ngClass]="activeTab === 'governance' ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline-variant'"
+                class="whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-sm transition-colors"
+                (click)="switchTab('governance')">
+          Governança e Proventos
+        </button>
+      </nav>
+    </div>
+
+    <!-- Content Sections Mocks -->
+    <div [ngSwitch]="activeTab">
+      <!-- 1. Visão Geral -->
+      <div *ngSwitchCase="'overview'" class="space-y-6">
+         <div class="h-64 bg-surface-container border border-outline-variant rounded-lg flex items-center justify-center relative overflow-hidden group">
+            <span class="text-on-surface-variant text-sm font-mono z-10">[Candlestick Chart Component Placeholder]</span>
+            <!-- Decorator Chart Simulation -->
+            <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-primary/10 to-transparent opacity-50"></div>
+         </div>
+      </div>
+
+      <!-- 2. Fundamentos -->
+      <div *ngSwitchCase="'fundamentals'" class="grid grid-cols-2 gap-4">
+         <div class="p-4 bg-surface-container border border-outline-variant rounded-lg h-40 flex items-center justify-center text-on-surface-variant text-sm">
+           [Análise Piotroski / Altman Placeholder]
+         </div>
+         <div class="p-4 bg-surface-container border border-outline-variant rounded-lg h-40 flex items-center justify-center text-on-surface-variant text-sm">
+           [Tabela de Crescimento (Growth)]
+         </div>
+      </div>
+
+      <!-- 3. Governança -->
+      <div *ngSwitchCase="'governance'" class="p-4 bg-surface-container border border-outline-variant rounded-lg h-40 flex items-center justify-center text-on-surface-variant text-sm">
+         [Key Executives & Dividends Calendar]
+      </div>
+    </div>
+  </ng-template>
+</div>
