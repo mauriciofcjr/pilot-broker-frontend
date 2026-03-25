@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #09090b; /* bg-background */
+  color: #fafafa; /* text-on-surface */
+  font-family: 'Geist', sans-serif;
+  margin: 0;
+}
