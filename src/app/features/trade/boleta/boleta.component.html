@@ -1,0 +1,52 @@
+<div class="bg-surface-container border border-outline-variant p-6 rounded-xl">
+  <h2 class="text-xl font-bold font-geist tracking-tight text-on-surface mb-2">Boleta Rápida</h2>
+  <p class="text-xs text-on-surface-variant mb-6 border-b border-outline-variant pb-4">Envio assíncrono conectado direto ao barramento RabbitMQ.</p>
+  
+  <form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 text-sm">
+      <div *ngIf="successMessage" class="p-3 bg-success/20 border border-success/30 rounded text-success text-center">
+        {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="p-3 bg-error/20 border border-error/30 rounded text-error text-center">
+        {{ errorMessage }}
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Ativo -->
+        <div class="col-span-1 flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Ativo</label>
+          <input type="text" formControlName="symbol" placeholder="VALE3" class="uppercase bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary text-on-surface">
+        </div>
+
+        <!-- Tipo -->
+        <div class="col-span-1 flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Operação</label>
+          <select formControlName="tipo" class="bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary font-bold"
+                  [ngClass]="orderForm.get('tipo')?.value === 'BUY' ? 'text-success' : 'text-error'">
+            <option value="BUY">COMPRA</option>
+            <option value="SELL">VENDA</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Quantidade -->
+        <div class="col-span-1 flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Qtd</label>
+          <input type="number" formControlName="quantidade" placeholder="100" class="uppercase bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary text-on-surface">
+        </div>
+
+        <!-- Preço Limite -->
+        <div class="col-span-1 flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Preço ($)</label>
+          <input type="number" formControlName="preco" placeholder="75.50" step="0.01" class="bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary text-on-surface font-mono">
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="orderForm.invalid || isSubmitting" 
+              class="mt-4 w-full font-semibold py-3 rounded shadow-md hover:bg-opacity-90 disabled:opacity-50 transition-colors"
+              [ngClass]="orderForm.get('tipo')?.value === 'BUY' ? 'bg-success text-background shadow-[0_0_15px_rgba(52,211,153,0.3)]' : 'bg-error text-background shadow-[0_0_15px_rgba(239,68,68,0.3)]'">
+        <span *ngIf="!isSubmitting">Enviar Ordem de {{ orderForm.get('tipo')?.value === 'BUY' ? 'COMPRA' : 'VENDA' }}</span>
+        <span *ngIf="isSubmitting">Transmitindo...</span>
+      </button>
+  </form>
+</div>
