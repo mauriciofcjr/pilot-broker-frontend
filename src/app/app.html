@@ -1,1 +1,8 @@
-<router-outlet></router-outlet>
+<div class="flex min-h-screen bg-background text-on-surface overflow-x-hidden">
+  <app-sidebar-nav></app-sidebar-nav>
+  
+  <!-- Content area. If authenticated, pushes margin to the right matching the sidebar width -->
+  <main [ngClass]="{'ml-64': authService.isAuthenticated()}" class="flex-1 transition-all overflow-y-auto w-full relative h-screen">
+    <router-outlet></router-outlet>
+  </main>
+</div>

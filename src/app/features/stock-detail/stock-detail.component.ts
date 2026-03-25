@@ -2,11 +2,12 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { PriceBadgeComponent } from '../../shared/components/price-badge/price-badge.component';
+import { CandlestickChartComponent } from '../../shared/components/candlestick-chart/candlestick-chart.component';
 
 @Component({
   selector: 'app-stock-detail',
   standalone: true,
-  imports: [CommonModule, PriceBadgeComponent],
+  imports: [CommonModule, PriceBadgeComponent, CandlestickChartComponent],
   templateUrl: './stock-detail.component.html'
 })
 export class StockDetailComponent implements OnInit {
