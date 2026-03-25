@@ -1,0 +1,75 @@
+<div class="p-6 min-h-screen bg-background text-on-surface">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold font-geist tracking-tight text-primary">Screener Avançado</h1>
+    <p class="text-sm text-on-surface-variant mt-2">Encontre ativos pelos seus múltiplos ou fundamentos operacionais.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <!-- Filter Panel -->
+    <div class="col-span-1 bg-surface-container border border-outline-variant rounded-xl p-5 h-fit">
+      <form [formGroup]="filterForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 text-sm">
+        
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Setor</label>
+          <select formControlName="sector" class="bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary">
+            <option value="">(Todos)</option>
+            <option value="Technology">Tecnologia</option>
+            <option value="Finance">Finanças</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Market Cap</label>
+          <select formControlName="marketCap" class="bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary">
+            <option value="">Qualquer</option>
+            <option value="Mega">Mega Cap (> $200B)</option>
+            <option value="Large">Large Cap ($10B - $200B)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-on-surface">Preço Teto ($)</label>
+          <input type="number" formControlName="priceUnder" placeholder="Exp: 50.00" class="bg-background border border-outline-variant rounded px-3 py-2 outline-none focus:border-primary">
+        </div>
+
+        <button type="submit" [disabled]="isLoading" class="mt-4 bg-primary text-background font-semibold py-2 rounded shadow-md hover:bg-opacity-90 disabled:opacity-50">
+          {{ isLoading ? 'Buscando...' : 'Aplicar Filtros' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- Results Table Panel -->
+    <div class="col-span-1 md:col-span-3">
+      <div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-surface-variant text-on-surface border-b border-outline-variant">
+            <tr>
+              <th class="px-4 py-3 font-medium">Ativo</th>
+              <th class="px-4 py-3 font-medium">Nome</th>
+              <th class="px-4 py-3 font-medium">Setor</th>
+              <th class="px-4 py-3 font-medium text-right">Cotacao</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="filteredResults.length === 0 && !isLoading">
+              <td colspan="4" class="px-4 py-8 text-center text-on-surface-variant italic">
+                 Utilize os filtros e clique em Aplicar para buscar no banco FMP.
+              </td>
+            </tr>
+            <tr *ngFor="let res of filteredResults" class="border-b border-outline-variant last:border-0 hover:bg-surface-variant/50 transition-colors">
+              <td class="px-4 py-3 font-bold font-mono text-primary">{{ res.symbol }}</td>
+              <td class="px-4 py-3">{{ res.name }}</td>
+              <td class="px-4 py-3 text-on-surface-variant">{{ res.sector }}</td>
+              <td class="px-4 py-3 text-right">
+                <div class="flex items-center justify-end gap-2 font-mono">
+                   {{ res.price | currency:'USD' }}
+                   <app-price-badge [valueIn]="res.change"></app-price-badge>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
